@@ -1,27 +1,28 @@
-Challenge: Reset Bjoern's Password ⭐⭐⭐⭐⭐ (Category: Broken Authentication)
+Broken Authentication
+Reset Bjoern's Password
 
+Category: Broken Authentication
+Difficulty: ⭐⭐⭐⭐⭐
 Objective: Reset the password of Bjoern's internal user account (bjoern@juice-sh.op) via the "Forgot Password" function using the original answer to his security question.
 
-Vulnerability: Knowledge-based security question used as the sole factor for identity verification during password reset. The answer is discoverable through multi-step OSINT research combined with domain knowledge of historical German postal codes — Bjoern additionally "obfuscated" the answer, which raises the difficulty but does not fix the underlying weakness.
+Vulnerability: Knowledge-based security question used as the sole factor for identity verification during password reset. The answer is discoverable through multi-step OSINT research combined with domain knowledge of historical German postal codes — Bjoern additionally obfuscated the answer, which raises the difficulty but does not fix the underlying weakness.
 
 Steps:
 
-1. Navigated to http://10.0.2.4:3000/#/forgot-password
-2. Entered target email: bjoern@juice-sh.op
-3. Displayed security question: "Your ZIP/postal code when you were a teenager?"
-4. OSINT research on Bjoern Kimminich revealed his hometown: Uetersen, Germany
-5. Tested the current ZIP code of Uetersen (25436) as the answer → incorrect
-6. Further research via Google search "Postleitzahl Uetersen 1990" revealed the old ZIP code of Uetersen: W-2082 → also incorrect as a plain numeric/short form
-7. Used the spelled-out variant as the answer: West-2082 → correct
-8. Set new password, reset confirmed successful
+Navigated to /#/forgot-password, entered the email bjoern@juice-sh.op
+Displayed security question: "Your ZIP/postal code when you were a teenager?"
+OSINT research revealed Bjoern's hometown: Uetersen, Germany
+Tested the current ZIP code (25436) as the answer → incorrect
+Further research into historical West German postal codes (prefix "W-", 1989–1993) revealed W-2082 → also incorrect in short form
+Used the spelled-out variant West-2082 as the answer → correct
+Set a new password → reset confirmed
 
-Tools: Web search/OSINT (e.g. Google, Facebook), hometown lookup, standard web browser.
+Tools: Web search/OSINT, historical postal code research, standard web browser.
 
-Risk Rating: High
-Despite the user's additional obfuscation, the security question is ultimately based on publicly researchable, static personal facts (place of birth/residence during youth). A motivated attacker with patience and knowledge of historical data formats can bypass this safeguard. This also demonstrates that "security through obscurity" (an unusual answer format) is no substitute for genuine security.
+Risk: High — despite obfuscation, the security question remains based on static, researchable facts ("security through obscurity" is no substitute for real protection).
 
-Recommendations:
+Dangers of this vulnerability class: Broken authentication mechanisms allow an attacker to take over a user account without ever knowing the real password — identity verification is reduced to information that is often publicly available or guessable (birthdates, pet names, hometowns, answers shared in interviews or social media). Unlike a brute-forced password, a knowledge-based answer usually cannot be rotated or strengthened easily, and many users reuse the same answers across multiple services.
 
-- Eliminate knowledge-based security questions as a password reset mechanism entirely
-- Replace with a time-limited one-time link via email and/or MFA (TOTP, WebAuthn)
-- If security questions are unavoidable: use dynamic, self-chosen questions instead of a fixed question catalog, combined with rate limiting and an additional factor
+Broader consequences of being susceptible: A successful account takeover can cascade far beyond the single account: access to stored personal/payment data, impersonation of the victim toward other users or customers, use of the compromised account as a pivot point for further attacks (e.g. if the account has administrative privileges, as with Bjoern's), reputational damage, and potential regulatory consequences (e.g. GDPR) if customer data is exposed as a result. Because recovery flows are often treated as a "side feature," they are frequently under-tested and become a weaker link than the primary login itself.
+
+Recommendation: Eliminate knowledge-based security questions; replace with a time-limited one-time link via email and/or MFA.
