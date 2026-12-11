@@ -1,0 +1,50 @@
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.light,
+.light:hover {
+  background-color: var(--portfolio-white);
+  color: var(--portfolio-blue);
+}
+
+.light:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.primary,
+.primary:hover {
+  background-color: var(--portfolio-blue);
+  color: var(--portfolio-white);
+}
+
+.primary:hover {
+  background-color: var(--portfolio-blue-light);
+}
+
+.outline,
+.outline:hover {
+  border-color: var(--portfolio-white);
+  color: var(--portfolio-white);
+}
+
+.outline:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* steht bewusst am Ende, damit Active den Hover überschreibt */
+.button:active {
+  background-color: var(--portfolio-blue-active);
+  color: var(--portfolio-white);
+}

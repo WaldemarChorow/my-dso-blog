@@ -1,3 +1,7 @@
+@import '@fontsource/quicksand/500.css';
+@import '@fontsource/quicksand/600.css';
+@import '@fontsource/quicksand/700.css';
+
 /**
  * Any CSS included here will be global. The classic template
  * bundles Infima by default. Infima is a CSS framework designed to
@@ -27,4 +31,30 @@
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Design-Tokens für das Portfolio (aus dem Mockup) */
+:root {
+  --portfolio-font: 'Quicksand', sans-serif;
+  --portfolio-blue: #266ad9;
+  --portfolio-blue-light: #6694f8;
+  --portfolio-blue-active: #5696ff;
+  --portfolio-dark: #262e34;
+  --portfolio-white: #ffffff;
+  --portfolio-max-width: 1440px;
+  /*
+   * Fließende Größen: Minimum bei 360px Breite, Mockup-Wert ab 1440px.
+   * Formel: clamp(min, Sockel + Steigung * vw, max)
+   */
+  --portfolio-padding-x: clamp(24px, -8px + 8.89vw, 120px);
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-nav: clamp(18px, 16px + 0.556vw, 24px);
+  --font-size-name: clamp(32px, 13.33px + 5.185vw, 88px);
+  --font-size-subtitle: clamp(20px, 16px + 1.111vw, 32px);
+  --font-size-text: clamp(16px, 14px + 0.556vw, 22px);
+  --font-size-button: clamp(16px, 14px + 0.556vw, 22px);
 }

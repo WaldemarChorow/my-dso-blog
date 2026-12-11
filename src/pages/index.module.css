@@ -1,23 +1,22 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.page {
+  min-height: 100vh;
+  background: var(--portfolio-dark);
+  color: var(--portfolio-white);
+  font-family: var(--portfolio-font);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
-}
-
-.buttons {
+.header {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--portfolio-blue);
+}
+
+/* Handy hochkant: Navbar + Hero sind genau eine Bildschirmhöhe */
+@media (max-width: 996px) and (min-height: 501px) {
+  .header {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
 }
