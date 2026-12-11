@@ -1,0 +1,122 @@
+.navbar {
+  width: 100%;
+  max-width: var(--portfolio-max-width);
+  margin: 0 auto;
+  padding: 48px var(--portfolio-padding-x) 0;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(24px, 4.4vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  color: var(--portfolio-white);
+  font-size: var(--font-size-nav);
+  font-weight: var(--font-weight-semibold);
+}
+
+.menu a:hover {
+  color: var(--portfolio-white);
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+.menu a:active,
+.menu a[aria-current] {
+  color: var(--portfolio-dark);
+}
+
+.toggle {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .navbar {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+
+  .toggle {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .toggle span {
+    width: 30px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--portfolio-white);
+    transition: transform 0.3s, opacity 0.3s, background-color 0.3s;
+  }
+
+  /* offen: Burger wird zum X */
+  .toggle[aria-expanded='true'] span {
+    background: var(--portfolio-blue);
+  }
+
+  .toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  .toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  .menu {
+    /* nur so hoch wie der Inhalt, nicht der ganze Bildschirm */
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 80px 25px 25px;
+    z-index: 10;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 23px;
+    background: var(--portfolio-white);
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0.4s;
+  }
+
+  .menuOpen {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .menu a,
+  .menu a:hover {
+    color: var(--portfolio-blue);
+  }
+
+  .menu a:active,
+  .menu a[aria-current] {
+    color: var(--portfolio-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .toggle span {
+    transition: none !important;
+  }
+}
