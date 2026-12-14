@@ -23,6 +23,7 @@
 
 .photo {
   grid-area: photo;
+  transform: scaleX(-1); /* gespiegelt, die Bilddatei bleibt unverändert */
   align-self: center;
   width: 100%;
   aspect-ratio: 11 / 12;

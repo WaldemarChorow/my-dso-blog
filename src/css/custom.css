@@ -1,3 +1,4 @@
+@import '@fontsource/quicksand/400.css';
 @import '@fontsource/quicksand/500.css';
 @import '@fontsource/quicksand/600.css';
 @import '@fontsource/quicksand/700.css';
@@ -48,6 +49,7 @@
    */
   --portfolio-padding-x: clamp(24px, -8px + 8.89vw, 120px);
 
+  --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -57,4 +59,16 @@
   --font-size-subtitle: clamp(20px, 16px + 1.111vw, 32px);
   --font-size-text: clamp(16px, 14px + 0.556vw, 22px);
   --font-size-button: clamp(16px, 14px + 0.556vw, 22px);
+  --font-size-section-title: clamp(32px, 21.33px + 2.963vw, 64px);
+  --font-size-card-title: clamp(20px, 18.67px + 0.37vw, 24px);
+  --font-size-card-text: 16px;
+
+  --portfolio-card: #91c9f31a;
+  --portfolio-card-hover: #79b8ff80;
+}
+
+@media (max-width: 996px) {
+  :root {
+    --portfolio-padding-x: 24px;
+  }
 }

@@ -7,7 +7,7 @@ export default function Hero(): JSX.Element {
   const photo = useBaseUrl('/img/waldemar-chorow-cv-photo.jpg');
 
   return (
-    <section id="about" className={styles.hero}>
+    <section className={styles.hero}>
       <div className={styles.intro}>
         <p className={styles.greeting}>
           Hey there. <span aria-hidden="true">👋</span> I am

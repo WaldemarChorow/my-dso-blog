@@ -2,6 +2,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {PageMetadata} from '@docusaurus/theme-common';
 import Navbar from '@site/src/components/Navbar';
 import Hero from '@site/src/components/Hero';
+import Skills from '@site/src/components/Skills';
 
 import styles from './index.module.css';
 
@@ -15,10 +16,13 @@ export default function Home(): JSX.Element {
         description="Portfolio of Waldemar Chorow, DevSecOps Engineer"
       />
       <div className={styles.page}>
-        <header className={styles.header}>
+        <header id="about" className={styles.header}>
           <Navbar />
           <Hero />
         </header>
+        <main>
+          <Skills />
+        </main>
       </div>
     </>
   );
