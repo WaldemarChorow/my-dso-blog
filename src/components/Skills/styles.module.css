@@ -1,11 +1,9 @@
 .skills {
   overflow-x: clip; /* kein Querscrollen während des Slides */
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
   max-width: var(--portfolio-max-width);
   margin: 0 auto;
-  padding: clamp(48px, 5.6vw, 80px) var(--portfolio-padding-x);
+  padding: var(--portfolio-section-padding-y) var(--portfolio-padding-x);
 }
 
 .title {
@@ -100,10 +98,6 @@
 
 /* Am Handy übernimmt die Galerie (SkillGallery) */
 @media (max-width: 996px) {
-  .skills {
-    min-height: 0; /* nur so hoch wie der Inhalt */
-  }
-
   .grid {
     display: none;
   }

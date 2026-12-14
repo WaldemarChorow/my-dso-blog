@@ -3,6 +3,7 @@ import {PageMetadata} from '@docusaurus/theme-common';
 import Navbar from '@site/src/components/Navbar';
 import Hero from '@site/src/components/Hero';
 import Skills from '@site/src/components/Skills';
+import Projects from '@site/src/components/Projects';
 
 import styles from './index.module.css';
 
@@ -22,6 +23,7 @@ export default function Home(): JSX.Element {
         </header>
         <main>
           <Skills />
+          <Projects />
         </main>
       </div>
     </>

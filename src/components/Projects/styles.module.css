@@ -1,0 +1,132 @@
+.section {
+  overflow-x: clip;
+  background: var(--portfolio-blue);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--portfolio-max-width);
+  margin: 0 auto;
+  padding: var(--portfolio-section-padding-y) var(--portfolio-padding-x);
+}
+
+.title {
+  margin: 0 0 clamp(32px, 3.3vw, 48px);
+  color: var(--portfolio-white);
+  font-family: var(--portfolio-font);
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-bold);
+}
+
+.title[data-reveal='hidden'] {
+  opacity: 0;
+}
+
+.title[data-reveal='shown'] {
+  animation: slide-in 0.7s ease-out backwards;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40vw);
+  }
+}
+
+/* Projektliste gleitet Eintrag für Eintrag von links herein (nur Desktop) */
+.list[data-reveal='hidden'] li {
+  opacity: 0;
+}
+
+.list[data-reveal='shown'] li {
+  animation: step-in 0.5s ease-out var(--delay) backwards;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+}
+
+.desktop {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 913px);
+  justify-content: space-between;
+  align-items: start;
+  gap: clamp(20px, 2.2vw, 32px);
+}
+
+.list {
+  margin: 0 0 16px;
+  padding-left: 1.5em;
+  font-size: var(--font-size-project-list);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.list li {
+  margin-bottom: 16px;
+}
+
+.list button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--portfolio-white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list button:hover {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+.list button[aria-current='true'],
+.list li:has([aria-current='true'])::marker {
+  color: var(--portfolio-dark);
+}
+
+.more,
+.more:hover {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--portfolio-white);
+  font-size: var(--font-size-project-list);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.more span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.mobile {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: var(--font-size-text);
+  }
+
+  .mobile p {
+    margin: 0;
+  }
+
+  .mobile .more {
+    align-self: center;
+  }
+}

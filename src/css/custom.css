@@ -48,6 +48,8 @@
    * Formel: clamp(min, Sockel + Steigung * vw, max)
    */
   --portfolio-padding-x: clamp(24px, -8px + 8.89vw, 120px);
+  /* Abstand oben und unten, gleich für alle Sections */
+  --portfolio-section-padding-y: clamp(48px, 5.6vw, 80px);
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -62,6 +64,9 @@
   --font-size-section-title: clamp(32px, 21.33px + 2.963vw, 64px);
   --font-size-card-title: clamp(20px, 18.67px + 0.37vw, 24px);
   --font-size-card-text: 16px;
+  --font-size-project-title: clamp(26px, 21.33px + 1.3vw, 40px);
+  --font-size-project-list: clamp(16px, 1.667vw, 24px);
+  --font-size-project-text: clamp(16px, 14.67px + 0.37vw, 20px);
 
   --portfolio-card: #91c9f31a;
   --portfolio-card-hover: #79b8ff80;
