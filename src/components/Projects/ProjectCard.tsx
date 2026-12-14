@@ -26,8 +26,12 @@ export default function ProjectCard({project, title}: {project: Project; title: 
         <div className={styles.content}>
           <p>{project.description}</p>
           <div className={styles.actions}>
-            <Button href={project.documentation} variant="primary">Documentation</Button>
-            <Button href={project.github} variant="outline">GitHub</Button>
+            <Button href={project.documentation} variant="primary">
+              Documentation
+            </Button>
+            <Button href={project.github} variant="outline">
+              GitHub
+            </Button>
           </div>
         </div>
       </article>

@@ -1,17 +1,9 @@
 .skills {
-  overflow-x: clip; /* kein Querscrollen während des Slides */
+  overflow-x: clip;
   width: 100%;
   max-width: var(--portfolio-max-width);
   margin: 0 auto;
   padding: var(--portfolio-section-padding-y) var(--portfolio-padding-x);
-}
-
-.title {
-  margin: 0 0 clamp(32px, 3.3vw, 48px);
-  color: var(--portfolio-white);
-  font-family: var(--portfolio-font);
-  font-size: var(--font-size-section-title);
-  font-weight: var(--font-weight-bold);
 }
 
 .grid {
@@ -26,7 +18,7 @@
 .card {
   display: grid;
   place-items: center;
-  min-height: 200px; /* bei 1440px: 377 x 200 */
+  min-height: 200px;
   margin: 0;
   padding: 20px 28px;
   border-radius: 30px;
@@ -39,7 +31,6 @@
   background-color: var(--portfolio-card-hover);
 }
 
-/* Vorder- und Rückseite liegen übereinander */
 .front,
 .back {
   grid-area: 1 / 1;
@@ -96,36 +87,18 @@
   list-style-type: disc;
 }
 
-/* Am Handy übernimmt die Galerie (SkillGallery) */
 @media (max-width: 996px) {
   .grid {
     display: none;
   }
 }
 
-/* Überschrift gleitet von rechts nach links herein */
-.title[data-reveal='hidden'] {
-  opacity: 0;
-}
-
-.title[data-reveal='shown'] {
-  animation: slide-in 0.7s ease-out backwards;
-}
-
-/* Karten werden nacheinander aufgedeckt */
 .card[data-reveal='hidden'] {
   opacity: 0;
 }
 
 .card[data-reveal='shown'] {
   animation: flip-in 0.6s ease-out var(--delay) backwards;
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(40vw);
-  }
 }
 
 @keyframes flip-in {

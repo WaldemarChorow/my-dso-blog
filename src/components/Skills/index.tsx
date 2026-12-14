@@ -1,4 +1,4 @@
-import useReveal from '@site/src/hooks/useReveal';
+import SectionTitle from '@site/src/components/SectionTitle';
 import SkillCard from './SkillCard';
 import SkillGallery, {type Skill} from './SkillGallery';
 import styles from './styles.module.css';
@@ -17,12 +17,7 @@ const skills: Skill[] = [
   {
     name: 'CSS',
     icon: 'css.svg',
-    items: [
-      'Responsive layouts',
-      'Flexbox and Grid',
-      'Transitions and animations',
-      'Hover effects',
-    ],
+    items: ['Responsive layouts', 'Flexbox and Grid', 'Transitions and animations', 'Hover effects'],
   },
   {
     name: 'Static site generator',
@@ -37,68 +32,40 @@ const skills: Skill[] = [
   {
     name: 'Python',
     icon: 'python.svg',
-    items: [
-      'Automating recurring tasks',
-      'Small command line tools',
-      'Working with files and APIs',
-    ],
+    items: ['Automating recurring tasks', 'Small command line tools', 'Working with files and APIs'],
   },
   {
     name: 'Shell scripting',
     icon: 'shell.svg',
-    items: [
-      'Server setup with Bash',
-      'Automating routine work',
-      'Working on Linux systems',
-    ],
+    items: ['Server setup with Bash', 'Automating routine work', 'Working on Linux systems'],
   },
   {
     name: 'Yaml',
     icon: 'yaml.svg',
-    items: [
-      'GitHub Actions workflows',
-      'Docker Compose files',
-      'Application configuration',
-    ],
+    items: ['GitHub Actions workflows', 'Docker Compose files', 'Application configuration'],
   },
   {
     name: 'Container',
     icon: 'container.svg',
-    items: [
-      'Writing Dockerfiles',
-      'Multi-container apps with Compose',
-      'Hosting services in containers',
-    ],
+    items: ['Writing Dockerfiles', 'Multi-container apps with Compose', 'Hosting services in containers'],
   },
   {
     name: 'CI/CD with GitHub Actions',
     shortName: 'CI/CD',
     icon: 'github-actions.svg',
-    items: [
-      'Automated builds and checks',
-      'Automatic pull requests',
-      'Deployment to GitHub Pages',
-    ],
+    items: ['Automated builds and checks', 'Automatic pull requests', 'Deployment to GitHub Pages'],
   },
   {
     name: 'IT Security',
     icon: 'it-security.svg',
-    items: [
-      'OWASP Juice Shop challenges',
-      'Finding web vulnerabilities',
-      'Understanding how to fix them',
-    ],
+    items: ['OWASP Juice Shop challenges', 'Finding web vulnerabilities', 'Understanding how to fix them'],
   },
 ];
 
 export default function Skills(): JSX.Element {
-  const {ref, reveal} = useReveal<HTMLHeadingElement>();
-
   return (
     <section id="skills" className={styles.skills}>
-      <h2 ref={ref} className={styles.title} data-reveal={reveal}>
-        My skills
-      </h2>
+      <SectionTitle>My skills</SectionTitle>
       <ul className={styles.grid}>
         {skills.map((skill, index) => (
           <SkillCard key={skill.name} index={index} {...skill} />

@@ -49,7 +49,8 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 8px 0;
+    margin: -3.5px -7px;
+    padding: 11.5px 7px;
     border: 0;
     background: none;
     cursor: pointer;
@@ -60,10 +61,12 @@
     height: 3px;
     border-radius: 2px;
     background: var(--portfolio-white);
-    transition: transform 0.3s, opacity 0.3s, background-color 0.3s;
+    transition:
+      transform 0.3s,
+      opacity 0.3s,
+      background-color 0.3s;
   }
 
-  /* offen: Burger wird zum X */
   .toggle[aria-expanded='true'] span {
     background: var(--portfolio-blue);
   }
@@ -81,7 +84,6 @@
   }
 
   .menu {
-    /* nur so hoch wie der Inhalt, nicht der ganze Bildschirm */
     position: fixed;
     top: 0;
     right: 0;
@@ -95,7 +97,9 @@
     background: var(--portfolio-white);
     transform: translateY(-100%);
     visibility: hidden;
-    transition: transform 0.4s ease, visibility 0.4s;
+    transition:
+      transform 0.4s ease,
+      visibility 0.4s;
   }
 
   .menuOpen {
@@ -111,6 +115,10 @@
   .menu a:active,
   .menu a[aria-current] {
     color: var(--portfolio-dark);
+  }
+
+  .navbar .menu a:focus-visible {
+    outline-color: var(--portfolio-blue);
   }
 }
 

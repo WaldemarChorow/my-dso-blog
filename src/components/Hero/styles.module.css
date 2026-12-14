@@ -23,7 +23,7 @@
 
 .photo {
   grid-area: photo;
-  transform: scaleX(-1); /* gespiegelt, die Bilddatei bleibt unverändert */
+  transform: scaleX(-1);
   align-self: center;
   width: 100%;
   aspect-ratio: 11 / 12;
@@ -56,7 +56,6 @@
 }
 
 @media (max-width: 996px) {
-  /* Alles passt in eine Bildschirmhöhe: das Foto füllt den Restplatz */
   .hero {
     display: flex;
     flex-direction: column;

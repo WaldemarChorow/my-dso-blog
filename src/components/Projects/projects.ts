@@ -10,7 +10,6 @@ export const tags = {
 
 export type Project = {
   name: string;
-  /** Dateiname in static/img/projects/ */
   image: string;
   tags: (keyof typeof tags)[];
   description: string;
@@ -78,8 +77,6 @@ const wordpress: Project = {
   github: 'https://github.com/WaldemarChorow/wordpress-project',
 };
 
-/** Reihenfolge wie im Desktop-Design */
 export const desktopProjects = [babyTools, truckSigns, juiceShop, minecraft, wordpress];
 
-/** Auswahl wie im Mobile-Design */
 export const mobileProjects = [minecraft, conduit, wordpress];

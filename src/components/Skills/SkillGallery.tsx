@@ -6,7 +6,6 @@ import styles from './gallery.module.css';
 
 export type Skill = {
   name: string;
-  /** kürzerer Name für die schmale Spalte am Handy */
   shortName?: string;
   icon: string;
   items: string[];
@@ -14,7 +13,6 @@ export type Skill = {
 
 const SKILLS_PER_SLIDE = 3;
 
-/** Handy-Ansicht: wischbare Karten mit je drei Skills und Punkten darunter */
 export default function SkillGallery({skills}: {skills: Skill[]}): JSX.Element {
   const {withBaseUrl} = useBaseUrlUtils();
   const track = useRef<HTMLDivElement>(null);
@@ -25,7 +23,6 @@ export default function SkillGallery({skills}: {skills: Skill[]}): JSX.Element {
     slides.push(skills.slice(i, i + SKILLS_PER_SLIDE));
   }
 
-  // Abstand von einer Karte zur nächsten
   const step = () => {
     const [first, second] = Array.from(track.current!.children) as HTMLElement[];
     return second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
@@ -64,7 +61,7 @@ export default function SkillGallery({skills}: {skills: Skill[]}): JSX.Element {
             className={clsx(styles.dot, index === active && styles.dotActive)}
             aria-label={`Show skills ${index + 1} of ${slides.length}`}
             aria-current={index === active}
-            onClick={() => track.current!.scrollTo({left: index * step(), behavior: 'smooth'})}
+            onClick={() => track.current!.scrollTo({left: index * step()})}
           />
         ))}
       </div>

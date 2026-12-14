@@ -34,7 +34,6 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-/* Design-Tokens für das Portfolio (aus dem Mockup) */
 :root {
   --portfolio-font: 'Quicksand', sans-serif;
   --portfolio-blue: #266ad9;
@@ -43,12 +42,7 @@
   --portfolio-dark: #262e34;
   --portfolio-white: #ffffff;
   --portfolio-max-width: 1440px;
-  /*
-   * Fließende Größen: Minimum bei 360px Breite, Mockup-Wert ab 1440px.
-   * Formel: clamp(min, Sockel + Steigung * vw, max)
-   */
   --portfolio-padding-x: clamp(24px, -8px + 8.89vw, 120px);
-  /* Abstand oben und unten, gleich für alle Sections */
   --portfolio-section-padding-y: clamp(48px, 5.6vw, 80px);
 
   --font-weight-regular: 400;
@@ -68,6 +62,7 @@
   --font-size-project-list: clamp(16px, 1.667vw, 24px);
   --font-size-project-text: clamp(16px, 14.67px + 0.37vw, 20px);
 
+  --portfolio-surface: #35445f;
   --portfolio-card: #91c9f31a;
   --portfolio-card-hover: #79b8ff80;
 }
@@ -76,4 +71,31 @@
   :root {
     --portfolio-padding-x: 24px;
   }
+}
+
+.portfolio {
+  min-height: 100vh;
+  background: var(--portfolio-dark);
+  color: var(--portfolio-white);
+  font-family: var(--portfolio-font);
+}
+
+.portfolio :focus-visible {
+  outline: 3px solid var(--portfolio-white);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 30;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--portfolio-white);
+  color: var(--portfolio-blue);
+}
+
+.skip-link:focus {
+  top: 16px;
 }

@@ -1,0 +1,22 @@
+.title {
+  margin: 0 0 var(--title-gap, clamp(32px, 3.3vw, 48px));
+  color: var(--portfolio-white);
+  font-family: var(--portfolio-font);
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-bold);
+}
+
+.title[data-reveal='hidden'] {
+  opacity: 0;
+}
+
+.title[data-reveal='shown'] {
+  animation: slide-in 0.7s ease-out backwards;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40vw);
+  }
+}

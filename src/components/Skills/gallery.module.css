@@ -7,12 +7,10 @@
     display: block;
   }
 
-  /* bis zum Bildschirmrand, damit die Nachbarkarte hereinschaut */
   .track {
     display: flex;
     gap: 12px;
     margin: 0 calc(-1 * var(--portfolio-padding-x));
-    /* Karten bündig mit der Überschrift; rechts Platz, damit auch die letzte dort einrastet */
     padding: 0 max(var(--portfolio-padding-x), calc(100vw - var(--portfolio-padding-x) - 340px)) 0
       var(--portfolio-padding-x);
     overflow-x: auto;
@@ -27,7 +25,6 @@
 
   .slide {
     display: flex;
-    /* 340px, auf schmaleren Handys so breit wie der Platz zwischen den Rändern */
     flex: 0 0 min(340px, calc(100vw - 2 * var(--portfolio-padding-x)));
     flex-direction: column;
     box-sizing: border-box;
@@ -79,7 +76,6 @@
     margin-top: 16px;
   }
 
-  /* Tippfläche 24px, sichtbar ist nur der Punkt in der Mitte */
   .dot {
     display: flex;
     align-items: center;
@@ -98,11 +94,19 @@
     height: 10px;
     border-radius: 5px;
     background: #78859a;
-    transition: width 0.1s ease-in, background-color 0.1s ease-in;
+    transition:
+      width 0.1s ease-in,
+      background-color 0.1s ease-in;
   }
 
   .dotActive::after {
     width: 18px;
     background: var(--portfolio-white);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
   }
 }

@@ -10,42 +10,54 @@
   padding: var(--portfolio-section-padding-y) var(--portfolio-padding-x);
 }
 
-.title {
-  margin: 0 0 clamp(32px, 3.3vw, 48px);
-  color: var(--portfolio-white);
-  font-family: var(--portfolio-font);
-  font-size: var(--font-size-section-title);
-  font-weight: var(--font-weight-bold);
-}
-
-.title[data-reveal='hidden'] {
-  opacity: 0;
-}
-
-.title[data-reveal='shown'] {
-  animation: slide-in 0.7s ease-out backwards;
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(40vw);
-  }
-}
-
-/* Projektliste gleitet Eintrag für Eintrag von links herein (nur Desktop) */
 .list[data-reveal='hidden'] li {
   opacity: 0;
 }
 
 .list[data-reveal='shown'] li {
-  animation: step-in 0.5s ease-out var(--delay) backwards;
+  animation: step-in 0.8s ease-out var(--delay) backwards;
 }
 
 @keyframes step-in {
   from {
     opacity: 0;
     transform: translateX(-80px);
+  }
+}
+
+.uncover[data-reveal='hidden'] {
+  opacity: 0;
+}
+
+.uncover[data-reveal='shown'] {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: turn 0.7s ease-in-out 0.1s backwards;
+}
+
+.uncover[data-reveal='shown'] > * {
+  backface-visibility: hidden;
+}
+
+.uncover[data-reveal='shown']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  background: var(--portfolio-surface);
+  backface-visibility: hidden;
+  transform: rotateX(180deg);
+  pointer-events: none;
+}
+
+@keyframes turn {
+  from {
+    transform: perspective(1600px) rotateX(-180deg);
+  }
+
+  to {
+    transform: perspective(1600px) rotateX(0deg);
   }
 }
 

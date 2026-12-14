@@ -43,7 +43,6 @@
   background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* steht bewusst am Ende, damit Active den Hover überschreibt */
 .button:active {
   background-color: var(--portfolio-blue-active);
   color: var(--portfolio-white);

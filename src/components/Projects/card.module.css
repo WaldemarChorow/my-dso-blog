@@ -1,5 +1,5 @@
 .frame {
-  container-type: inline-size; /* die Karte skaliert mit ihrer Breite (cqw) */
+  container-type: inline-size;
   min-width: 0;
 }
 
@@ -11,10 +11,10 @@
     'title tags'
     'image content';
   gap: 24px 32px;
-  min-height: 384px; /* bei 1440px: 913 x 384 */
+  min-height: 384px;
   padding: 32px;
   border-radius: 30px;
-  background: #35445f;
+  background: var(--portfolio-surface);
 }
 
 .title {
@@ -93,21 +93,17 @@
   }
 }
 
-/*
- * Desktop: alles im Verhältnis zur Entwurfsbreite von 913px.
- * 1cqw = 1 % der Kartenbreite, also z. B. 44px / 913px = 4.82cqw
- */
 @media (min-width: 997px) {
   .card {
-    grid-template-columns: 38.88cqw minmax(0, 1fr); /* 355px */
-    gap: 2.63cqw 3.5cqw; /* 24px 32px */
-    min-height: 42.06cqw; /* 384px */
-    padding: 3.5cqw; /* 32px */
-    border-radius: 3.29cqw; /* 30px */
+    grid-template-columns: 38.88cqw minmax(0, 1fr);
+    gap: 2.63cqw 3.5cqw;
+    min-height: 42.06cqw;
+    padding: 3.5cqw;
+    border-radius: 3.29cqw;
   }
 
   .title {
-    font-size: 4.38cqw; /* 40px */
+    font-size: 4.38cqw;
   }
 
   .tags {
@@ -115,7 +111,7 @@
   }
 
   .tags img {
-    height: 4.82cqw; /* 44px */
+    height: 4.82cqw;
   }
 
   .image {
@@ -124,11 +120,11 @@
 
   .content {
     gap: 1.75cqw;
-    font-size: 2.19cqw; /* 20px */
+    font-size: 2.19cqw;
   }
 
   .actions {
-    --font-size-button: 2.41cqw; /* 22px */
+    --font-size-button: 2.41cqw;
     gap: 1.75cqw;
   }
 

@@ -1,8 +1,5 @@
 .page {
-  min-height: 100vh;
-  background: var(--portfolio-dark);
-  color: var(--portfolio-white);
-  font-family: var(--portfolio-font);
+  position: relative;
 }
 
 .header {
@@ -12,7 +9,6 @@
   background: var(--portfolio-blue);
 }
 
-/* Handy hochkant: Navbar + Hero sind genau eine Bildschirmhöhe */
 @media (max-width: 996px) and (min-height: 501px) {
   .header {
     height: 100vh;
@@ -21,10 +17,6 @@
   }
 }
 
-/*
- * Sections docken beim Scrollen oben an. Dank :has() gilt das nur auf
- * dieser Seite, Docs und Blog scrollen normal.
- */
 :global(html):has(.page) {
   scroll-snap-type: y mandatory;
 }
@@ -34,7 +26,6 @@
   scroll-snap-align: start;
 }
 
-/* Am Handy sind Sections höher als der Bildschirm: sanfteres Einrasten */
 @media (max-width: 996px) {
   :global(html):has(.page) {
     scroll-snap-type: y proximity;

@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 
 import styles from './styles.module.css';
@@ -13,13 +13,18 @@ const links = [
 export default function Navbar(): JSX.Element {
   const [isOpen, setIsOpen] = useState(false);
   const [activeHref, setActiveHref] = useState('');
+  const toggle = useRef<HTMLButtonElement>(null);
 
-  // Offenes Menü: Escape schließt es, die Seite dahinter scrollt nicht
   useEffect(() => {
     if (!isOpen) {
       return undefined;
     }
-    const close = (event: KeyboardEvent) => event.key === 'Escape' && setIsOpen(false);
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        toggle.current?.focus();
+      }
+    };
     document.addEventListener('keydown', close);
     document.body.style.overflow = 'hidden';
     return () => {
@@ -31,6 +36,7 @@ export default function Navbar(): JSX.Element {
   return (
     <nav className={styles.navbar} aria-label="Main">
       <button
+        ref={toggle}
         type="button"
         className={styles.toggle}
         aria-label="Toggle menu"
