@@ -17,7 +17,6 @@ This task demonstrates the challenges a DevSecOps engineer might face in their d
 
 ## Table of Contents
 
-- [Description](#conduit-container)
 - [Project Purpose](#project-purpose)
 - [Repository Structure](#repository-structure)
 - [Quickstart](#quickstart)
@@ -40,7 +39,7 @@ This task demonstrates the challenges a DevSecOps engineer might face in their d
 
 ## Repository Structure
 
-```
+```text
 .
 ├── conduit-backend/         # Django REST API (Python 3.6, Gunicorn, PostgreSQL)
 │   ├── Dockerfile           # Multi-stage build (builder + runtime)
@@ -96,7 +95,7 @@ You do **not** need to install Python, Node.js, Angular CLI or PostgreSQL locall
    You should see `postgres_db`, `conduit-backend` and `conduit-frontend`, all `Up`.
 
 5. Open the app in your browser:
-   ```
+   ```text
    http://<host>:8282
    ```
    Replace `<host>` with `localhost` for a local run, or the IP address of your server for a cloud deployment. You should see the Conduit homepage. It will show "No articles are here... yet." — that's expected, the database starts empty. Sign up for an account to try writing an article.
@@ -241,7 +240,7 @@ The workflow assumes the following already exists on the VM (this is a one-time 
 
 ### How the Workflow Runs
 
-```
+```text
 push to deployment-branch
         │
         ▼
@@ -260,7 +259,6 @@ push to deployment-branch
           ▼
    containers on the VM are recreated from the freshly pulled images
 ```
-
 
 If any step in `build` fails (for example, a failed image build), the `deploy` job is skipped entirely, and the workflow run is marked as failed — nothing is deployed. If the SSH connection or any remote command in `deploy` fails (wrong credentials, unreachable host, a `docker compose` error on the server), that step's non-zero exit code fails the job and the workflow run, so a broken deployment is never silently reported as successful.
 

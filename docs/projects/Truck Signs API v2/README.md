@@ -1,11 +1,7 @@
 ---
 slug: /projects/truck-signs
 title: Signs for Trucks
-mdx:
-  format: md
 ---
-
-<div align="center">
 
 # Signs for Trucks
 
@@ -16,34 +12,30 @@ mdx:
 __Signs for Trucks__ is an online store to buy pre-designed vinyls with custom lines of letters (often call truck letterings).
 The store also allows clients to upload their own designs and to customize them on the website as well.
 
-</div>
-
 ## Table of Contents
 
-- [Signs for Trucks](#signs-for-trucks)
-  - [Table of Contents](#table-of-contents)
-  - [About the Project](#about-the-project)
-  - [Prerequisites](#prerequisites)
-  - [Quickstart](#quickstart)
-    - [Build the Docker image](#build-the-docker-image)
-    - [Start with Docker Compose](#start-with-docker-compose)
-    - [Create the first superuser](#create-the-first-superuser)
-  - [Usage](#usage)
-    - [Run the containers with docker run](#run-the-containers-with-docker-run)
-    - [Configuration](#configuration)
-    - [Settings](#settings)
-    - [Models](#models)
-    - [Brief Explanation of the Views](#brief-explanation-of-the-views)
-    - [Installation](#installation)
-  - [Files in this Repository](#files-in-this-repository)
-  - [Screenshots of the Django Backend Admin Panel](#screenshots-of-the-django-backend-admin-panel)
-    - [Mobile View](#mobile-view)
-    - [Desktop View](#desktop-view)
-  - [Additional Information](#additional-information)
-    - [Postgresql Database](#postgresql-database)
-    - [Docker](#docker)
-    - [Django and DRF](#django-and-drf)
-    - [Miscellaneous](#miscellaneous)
+- [About the Project](#about-the-project)
+- [Prerequisites](#prerequisites)
+- [Quickstart](#quickstart)
+  - [Build the Docker image](#build-the-docker-image)
+  - [Start with Docker Compose](#start-with-docker-compose)
+  - [Create the first superuser](#create-the-first-superuser)
+- [Usage](#usage)
+  - [Run the containers with docker run](#run-the-containers-with-docker-run)
+  - [Configuration](#configuration)
+  - [Settings](#settings)
+  - [Models](#models)
+  - [Brief Explanation of the Views](#brief-explanation-of-the-views)
+  - [Installation](#installation)
+- [Files in this Repository](#files-in-this-repository)
+- [Screenshots of the Django Backend Admin Panel](#screenshots-of-the-django-backend-admin-panel)
+  - [Mobile View](#mobile-view)
+  - [Desktop View](#desktop-view)
+- [Additional Information](#additional-information)
+  - [Postgresql Database](#postgresql-database)
+  - [Docker](#docker)
+  - [Django and DRF](#django-and-drf)
+  - [Miscellaneous](#miscellaneous)
 
 ## About the Project
 
@@ -98,8 +90,9 @@ Stop the containers (data is kept):
 docker compose down
 ```
 
-> [!WARNING]
-> `docker compose down -v` also deletes the database volume and all stored data.
+:::warning
+`docker compose down -v` also deletes the database volume and all stored data.
+:::
 
 ### Create the first superuser
 
@@ -264,13 +257,12 @@ The behavior of some of the views had to be modified to address functionalities 
 
 Congratulations =) !!! The App should be running in [localhost:8000](http://localhost:8000)
 
-> [!NOTE]
-> To create Truck vinyls with Truck logos in them, first create the __Category__ Truck Sign,
-> and then the __Product__ (can have any name). This is to make sure the frontend retrieves
-> the Truck vinyls for display in the Product Grid as it only fetches the products of the
-> category Truck Sign.
-
----
+:::note
+To create Truck vinyls with Truck logos in them, first create the __Category__ Truck Sign,
+and then the __Product__ (can have any name). This is to make sure the frontend retrieves
+the Truck vinyls for display in the Product Grid as it only fetches the products of the
+category Truck Sign.
+:::
 
 ## Files in this Repository
 
@@ -293,28 +285,19 @@ Congratulations =) !!! The App should be running in [localhost:8000](http://loca
 
 ### Mobile View
 
-<div style="padding: 0 5rem; width: 100%;  display: flex; gap: 5rem; justify-content: center; flex-wrap: wrap;">
-
-![alt text](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View_Mobile.png)
+![Admin Panel View Mobile](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View_Mobile.png)
 
 ![alt text](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View_Mobile_2.png)
 
 ![alt text](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View_Mobile_3.png)
 
-</div>
-
 ### Desktop View
 
-
-<div style="padding: 0 5rem; width: 100%; display: flex; flex-direction: column; gap: 2rem; align-items: center; justify-content: center;">
-
-![alt text](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View.png)
+![Admin Panel View](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View.png)
 
 ![alt text](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View_2.png)
 
 ![alt text](https://raw.githubusercontent.com/WaldemarChorow/truck-signs-api/main/src/screenshots/Admin_Panel_View_3.png)
-
-</div>
 
 ## Additional Information
 

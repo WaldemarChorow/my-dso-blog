@@ -11,8 +11,6 @@ persistent storage and automatic container restart. Everything needed to run the
 is defined in a single `docker-compose.yaml`; all environment-specific values live in a
 local `.env` file that is never committed.
 
----
-
 ## Table of Contents
 
 - [Quickstart](#quickstart)
@@ -31,8 +29,6 @@ local `.env` file that is never committed.
 - [Overview](#overview)
 - [How It Works](#how-it-works)
 - [Repository Contents](#repository-contents)
-
----
 
 ## Quickstart
 
@@ -93,8 +89,6 @@ you choose the site title and create the **administrator account** (username, pa
 email). These credentials are stored in the database, not in any configuration file.
 
 For security, avoid `admin` as the username.
-
----
 
 ## Usage
 
@@ -203,8 +197,6 @@ docker compose logs wordpress     # one service
 docker compose logs --tail 50 db  # last 50 lines
 ```
 
----
-
 ## Deployment on a Server
 
 The setup is identical on a remote host; only the URL differs.
@@ -237,8 +229,6 @@ account.
 
 For a public site, put a reverse proxy with TLS in front of WordPress and stop
 publishing port 8080 directly.
-
----
 
 ## Testing
 
@@ -291,8 +281,6 @@ Note that `docker kill <container>` is **not** a valid test here. Docker treats 
 container stopped from the outside as intentionally stopped, and `unless-stopped` will
 correctly leave it down. Only a process failing inside the container counts as a crash.
 
----
-
 ## Overview
 
 This repository provides a reproducible, self-hosted WordPress installation for
@@ -315,11 +303,9 @@ Key properties:
 - **Private database.** MariaDB publishes no host port. It is reachable only from the
   `wordpress` container over the shared Docker network.
 
----
-
 ## How It Works
 
-```
+```text
 ┌──────────────────── network: wordpress_net ────────────────────┐
 │                                                                │
 │   ┌─────────────────┐                  ┌─────────────────┐     │
@@ -352,8 +338,6 @@ Two named volumes provide persistence:
 - `db_data` → `/var/lib/mysql` — the MariaDB data directory (posts, users, settings)
 - `wp_data` → `/var/www/html` — the WordPress installation (uploads, themes, plugins)
 
----
-
 ## Repository Contents
 
 | File                                         | Description                                                                                              |
@@ -368,8 +352,6 @@ Created locally, **not** part of the repository:
 | File   | Description                                                                                      |
 | ------ | -------------------------------------------------------------------------------------------------- |
 | `.env` | Your real configuration, including database passwords. Created from `.env.example` during setup.   |
-
----
 
 ## Troubleshooting
 

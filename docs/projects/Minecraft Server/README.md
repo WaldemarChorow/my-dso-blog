@@ -7,26 +7,20 @@ slug: /projects/minecraft-server
 A containerized setup to run a self-hosted Minecraft Java Edition server using Docker and
 Docker Compose.
 
----
-
 ## Table of Contents
 
-- [Minecraft Server Docker Deployment](#minecraft-server-docker-deployment)
-  - [Table of Contents](#table-of-contents)
-  - [Quickstart](#quickstart)
-  - [Testing](#testing)
-  - [Usage and Configuration](#usage-and-configuration)
-    - [Environment Variables](#environment-variables)
-    - [Changing the Server Port](#changing-the-server-port)
-    - [Adjusting Memory Allocation](#adjusting-memory-allocation)
-    - [Configuring Server Properties](#configuring-server-properties)
-    - [Changing the Minecraft Version](#changing-the-minecraft-version)
-    - [Data Persistence](#data-persistence)
-  - [Overview](#overview)
-    - [Repository Contents](#repository-contents)
-    - [How It Works](#how-it-works)
-
----
+- [Quickstart](#quickstart)
+- [Testing](#testing)
+- [Usage and Configuration](#usage-and-configuration)
+  - [Environment Variables](#environment-variables)
+  - [Changing the Server Port](#changing-the-server-port)
+  - [Adjusting Memory Allocation](#adjusting-memory-allocation)
+  - [Configuring Server Properties](#configuring-server-properties)
+  - [Changing the Minecraft Version](#changing-the-minecraft-version)
+  - [Data Persistence](#data-persistence)
+- [Overview](#overview)
+  - [Repository Contents](#repository-contents)
+  - [How It Works](#how-it-works)
 
 ## Quickstart
 
@@ -71,15 +65,13 @@ docker compose logs -f mc-server
 
 The first start generates the world and takes a minute or two. Wait for:
 
-```
+```text
 Done (XX.XXXs)! For help, type "help"
 ```
 
 Press `Ctrl+C` to stop following the logs — the server keeps running.
 
 The server is now reachable at `YOUR_SERVER_IP:8888`.
-
----
 
 ## Testing
 
@@ -97,7 +89,7 @@ mcstatus YOUR_SERVER_IP:8888 status
 
 Expected output:
 
-```
+```text
 version: Java 26.2 (protocol 776)
 motd: A Minecraft Server
 players: 0/20
@@ -131,8 +123,6 @@ restart is still in place.
 
 > Use `docker compose down`, never `docker compose down -v` — the `-v` flag deletes the volume
 > and with it the entire world.
-
----
 
 ## Usage and Configuration
 
@@ -247,8 +237,6 @@ docker compose up -d
 
 The service is configured with `restart: unless-stopped`, so the container restarts
 automatically after a crash or a host reboot.
-
----
 
 ## Overview
 
