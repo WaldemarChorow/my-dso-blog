@@ -1,0 +1,112 @@
+.gallery {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .gallery {
+    display: block;
+  }
+
+  .track {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(-1 * var(--portfolio-padding-x));
+    padding: 0 max(var(--portfolio-padding-x), calc(100vw - var(--portfolio-padding-x) - 340px)) 0
+      var(--portfolio-padding-x);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--portfolio-padding-x);
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slide {
+    display: flex;
+    flex: 0 0 min(340px, calc(100vw - 2 * var(--portfolio-padding-x)));
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 385px;
+    gap: 16px;
+    margin: 0;
+    padding: 16px 8px 16px 12px;
+    border-radius: 30px;
+    background: #266ad91a;
+    list-style: none;
+    scroll-snap-align: start;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-size-card-text);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .icon {
+    height: 45px;
+    max-width: 100%;
+  }
+
+  .items {
+    margin: 0;
+    padding-left: 20px;
+    font-size: var(--font-size-card-text);
+    line-height: 1.2;
+    list-style-type: disc;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 16px;
+  }
+
+  .dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dot::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: #78859a;
+    transition:
+      width 0.1s ease-in,
+      background-color 0.1s ease-in;
+  }
+
+  .dotActive::after {
+    width: 18px;
+    background: var(--portfolio-white);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}

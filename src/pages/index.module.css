@@ -1,23 +1,39 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
+.page {
   position: relative;
-  overflow: hidden;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+.header {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--portfolio-blue);
+}
+
+@media (max-width: 996px) and (min-height: 501px) {
+  .header {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
   }
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+:global(html):has(.page) {
+  scroll-snap-type: y mandatory;
+}
+
+.header,
+.page main > section {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 996px) {
+  :global(html):has(.page) {
+    scroll-snap-type: y proximity;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.page) {
+    scroll-behavior: smooth;
+  }
 }

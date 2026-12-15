@@ -1,0 +1,49 @@
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  10%,
+  20%,
+  100% {
+    transform: translateY(0);
+  }
+
+  5%,
+  15% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (min-width: 997px) and (prefers-reduced-motion: no-preference) {
+  .riseOnLoad {
+    animation: rise-in 0.7s ease-out 0.3s backwards;
+  }
+}
+
+.riseOnReveal[data-reveal='hidden'] {
+  opacity: 0;
+}
+
+.riseOnReveal[data-reveal='shown'] {
+  animation: rise-in 0.7s ease-out backwards;
+}
+
+.nudge {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nudge > a {
+    animation: nudge 5s ease-in-out 1s infinite;
+  }
+
+  .nudge > a:hover,
+  .nudge > a:focus-visible {
+    animation-play-state: paused;
+  }
+}

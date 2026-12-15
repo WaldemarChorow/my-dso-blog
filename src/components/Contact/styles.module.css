@@ -1,0 +1,90 @@
+.section {
+  overflow-x: clip;
+  font-size: 18px;
+  font-weight: var(--font-weight-regular);
+}
+
+.contact {
+  --title-gap: clamp(24px, 2.2vw, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  max-width: var(--portfolio-max-width);
+  min-height: 357px;
+  margin: 0 auto;
+  padding: var(--portfolio-section-padding-y) var(--portfolio-padding-x) 0;
+}
+
+.contact p {
+  margin: 0;
+}
+
+.points {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.contact .lead {
+  margin-bottom: 16px;
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-medium);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--portfolio-white);
+}
+
+.link:hover {
+  color: var(--portfolio-white);
+  text-decoration: none;
+}
+
+.underline {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.icon img {
+  grid-area: 1 / 1;
+  width: 32px;
+  height: 32px;
+}
+
+.icon img + img,
+.link:hover .icon img,
+.link:focus-visible .icon img {
+  opacity: 0;
+}
+
+.link:hover .icon img + img,
+.link:focus-visible .icon img + img {
+  opacity: 1;
+}
+
+@media (max-width: 996px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    min-height: 0;
+  }
+}

@@ -1,0 +1,33 @@
+.page {
+  font-size: 18px;
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--portfolio-section-padding-y) 24px;
+  overflow-wrap: break-word;
+}
+
+.content h1,
+.content h2 {
+  color: var(--portfolio-white);
+  font-family: var(--portfolio-font);
+  font-weight: var(--font-weight-bold);
+}
+
+.content h1 {
+  margin: 32px 0;
+  font-size: var(--font-size-section-title);
+}
+
+.content h2 {
+  margin: 40px 0 16px;
+  font-size: var(--font-size-card-title);
+}
+
+.content a {
+  color: var(--portfolio-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

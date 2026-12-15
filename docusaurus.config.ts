@@ -11,7 +11,7 @@ const gitRepositoryUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/W
 const config: Config = {
   title: 'Learn diary',
   tagline: 'by Waldemar Chorow',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.png',
 
   // Set the production url of your site here
   url: process.env.DEPLOYMENT_URL ?? "https://WaldemarChorow.github.io",
